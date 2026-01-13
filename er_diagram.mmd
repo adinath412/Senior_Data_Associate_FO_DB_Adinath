@@ -1,0 +1,42 @@
+erDiagram
+    EXCHANGES ||--o{ INSTRUMENTS : "lists"
+    INSTRUMENTS ||--o{ EXPIRIES : "has"
+    EXPIRIES ||--o{ TRADES : "records"
+    INSTRUMENTS ||--o{ TRADES : "records"
+
+    EXCHANGES {
+        int exchange_id PK
+        string exchange_name
+        string country
+    }
+
+    INSTRUMENTS {
+        int instrument_id PK
+        string symbol
+        string instrument_type
+        int exchange_id FK
+    }
+
+    EXPIRIES {
+        int expiry_id PK
+        int instrument_id FK
+        date expiry_date
+        decimal strike_price
+        string option_type
+    }
+
+    TRADES {
+        bigint trade_id PK
+        int instrument_id FK
+        int expiry_id FK
+        date trade_date
+        decimal open
+        decimal high
+        decimal low
+        decimal close
+        decimal settle_price
+        bigint contracts
+        decimal value_in_lakh
+        bigint open_interest
+        bigint change_in_oi
+    }
